@@ -31,6 +31,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.unmuteReset = new System.Windows.Forms.Button();
             this.unmuteTextBox = new Shortcut.Forms.HotkeyTextBox();
+            this.holdToTalkCheckBox = new System.Windows.Forms.CheckBox();
             this.iconContextMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -110,7 +111,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label2.Location = new System.Drawing.Point(26, 148);
+            this.label2.Location = new System.Drawing.Point(26, 198);
             this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(631, 37);
@@ -121,7 +122,7 @@
             // 
             this.muteTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.muteTextBox.Hotkey = null;
-            this.muteTextBox.Location = new System.Drawing.Point(24, 201);
+            this.muteTextBox.Location = new System.Drawing.Point(24, 251);
             this.muteTextBox.Margin = new System.Windows.Forms.Padding(6);
             this.muteTextBox.Name = "muteTextBox";
             this.muteTextBox.Size = new System.Drawing.Size(494, 44);
@@ -131,7 +132,7 @@
             // muteReset
             // 
             this.muteReset.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.muteReset.Location = new System.Drawing.Point(530, 201);
+            this.muteReset.Location = new System.Drawing.Point(530, 251);
             this.muteReset.Margin = new System.Windows.Forms.Padding(6);
             this.muteReset.Name = "muteReset";
             this.muteReset.Size = new System.Drawing.Size(154, 50);
@@ -144,7 +145,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label3.Location = new System.Drawing.Point(26, 267);
+            this.label3.Location = new System.Drawing.Point(26, 317);
             this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(667, 37);
@@ -154,7 +155,7 @@
             // unmuteReset
             // 
             this.unmuteReset.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.unmuteReset.Location = new System.Drawing.Point(530, 310);
+            this.unmuteReset.Location = new System.Drawing.Point(530, 360);
             this.unmuteReset.Margin = new System.Windows.Forms.Padding(6);
             this.unmuteReset.Name = "unmuteReset";
             this.unmuteReset.Size = new System.Drawing.Size(154, 50);
@@ -167,18 +168,29 @@
             // 
             this.unmuteTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.unmuteTextBox.Hotkey = null;
-            this.unmuteTextBox.Location = new System.Drawing.Point(24, 310);
+            this.unmuteTextBox.Location = new System.Drawing.Point(24, 360);
             this.unmuteTextBox.Margin = new System.Windows.Forms.Padding(6);
             this.unmuteTextBox.Name = "unmuteTextBox";
             this.unmuteTextBox.Size = new System.Drawing.Size(494, 44);
             this.unmuteTextBox.TabIndex = 8;
             this.unmuteTextBox.Text = "None";
             // 
+            // holdToTalkCheckBox
+            // 
+            this.holdToTalkCheckBox.AutoSize = true;
+            this.holdToTalkCheckBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.holdToTalkCheckBox.Location = new System.Drawing.Point(30, 134);
+            this.holdToTalkCheckBox.Margin = new System.Windows.Forms.Padding(6);
+            this.holdToTalkCheckBox.Name = "holdToTalkCheckBox";
+            this.holdToTalkCheckBox.TabIndex = 4;
+            this.holdToTalkCheckBox.Text = "Hold toggle hotkey for push-to-talk";
+            this.holdToTalkCheckBox.UseVisualStyleBackColor = true;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(699, 377);
+            this.ClientSize = new System.Drawing.Size(699, 427);
             this.Controls.Add(this.unmuteReset);
             this.Controls.Add(this.unmuteTextBox);
             this.Controls.Add(this.label3);
@@ -188,6 +200,7 @@
             this.Controls.Add(this.buttonReset);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.hotkeyTextBox);
+            this.Controls.Add(this.holdToTalkCheckBox);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "MainForm";
@@ -216,6 +229,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button unmuteReset;
         private Shortcut.Forms.HotkeyTextBox unmuteTextBox;
+        private System.Windows.Forms.CheckBox holdToTalkCheckBox;
     }
 }
 

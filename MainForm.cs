@@ -43,6 +43,15 @@ namespace MicMute
         private readonly string registryKeyUnmute = "HotkeyUnmute";
         private Hotkey unMuteHotkey;
 
+        // hold toggle hotkey = push-to-talk
+        private readonly string registryHoldToTalk = "HoldToTalk";
+        private const int PttHoldMs = 300; // shorter press = normal toggle
+        private readonly KeyboardHook pttHook = new KeyboardHook();
+        private bool holdToTalk;
+        private bool pttActive;
+        private bool pttWasMuted;
+        private int pttDownTick;
+
         private readonly string registryDeviceId = "DeviceId";
         private readonly string registryDeviceName = "DeviceName";
 
@@ -110,12 +119,15 @@ namespace MicMute
             notificationClientRegistered = true;
 
             // toggle
+            pttHook.KeyDown += () => RunOnUi(OnPttDown);
+            pttHook.KeyUp += () => RunOnUi(OnPttUp);
+            holdToTalk = registryKey.GetValue(registryHoldToTalk) is int hold && hold != 0;
             var hotkeyValue = registryKey.GetValue(registryKeyName);
             if (hotkeyValue != null)
             {
                 var converter = new Shortcut.Forms.HotkeyConverter();
                 hotkey = (Hotkey)converter.ConvertFromString(hotkeyValue.ToString());
-                if (!hotkeyBinder.IsHotkeyAlreadyBound(hotkey)) hotkeyBinder.Bind(hotkey).To(ToggleMicStatus);
+                ApplyToggleHotkey();
             }
 
             // mute
@@ -218,6 +230,7 @@ namespace MicMute
         Icon iconOff = Properties.Resources.off;
         Icon iconOn = Properties.Resources.on;
         Icon iconError = Properties.Resources.error;
+        Icon iconPtt = Properties.Resources.ptt;
 
         public void PlaySound(string relativePath)
         {
@@ -270,7 +283,8 @@ namespace MicMute
             switch (currentStatus)
             {
                 case MicStatus.On:
-                    UpdateIcon(iconOn, tooltip);
+                    if (pttActive) UpdateIcon(iconPtt, "Push-to-talk: " + tooltip);
+                    else UpdateIcon(iconOn, tooltip);
                     if (playSound) PlaySound("on.wav");
                     break;
                 case MicStatus.Off:
@@ -328,6 +342,52 @@ namespace MicMute
             SetMute(false);
         }
 
+        // Toggle hotkey goes either to RegisterHotKey (plain toggle)
+        // or to the keyboard hook (tap = toggle, hold = push-to-talk).
+        private void ApplyToggleHotkey()
+        {
+            pttHook.Stop();
+            if (hotkey == null) return;
+            if (holdToTalk)
+            {
+                if (hotkeyBinder.IsHotkeyAlreadyBound(hotkey)) hotkeyBinder.Unbind(hotkey);
+                pttHook.Start(hotkey);
+            }
+            else if (!hotkeyBinder.IsHotkeyAlreadyBound(hotkey))
+            {
+                hotkeyBinder.Bind(hotkey).To(ToggleMicStatus);
+            }
+        }
+
+        private bool? IsMuted()
+        {
+            try { return currentDevice?.AudioEndpointVolume.Mute; }
+            catch { return null; }
+        }
+
+        private void OnPttDown()
+        {
+            bool? muted = IsMuted();
+            if (muted == null) return;
+            pttWasMuted = muted.Value;
+            pttDownTick = Environment.TickCount;
+            pttActive = true;
+            // Unmute at once, so the start of a phrase is not lost.
+            if (pttWasMuted) SetMute(false);
+            UpdateStatus(currentDevice);
+        }
+
+        private void OnPttUp()
+        {
+            if (!pttActive) return;
+            pttActive = false;
+            bool tap = Environment.TickCount - pttDownTick < PttHoldMs;
+            // Tap: toggle (muted -> stays on, on -> mute).
+            // Hold: always mute on release, even if the mic was on before.
+            SetMute(tap ? !pttWasMuted : true);
+            UpdateStatus(currentDevice);
+        }
+
         private void Icon_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
@@ -344,6 +404,8 @@ namespace MicMute
                 hotkeyTextBox.Hotkey = hotkey;
                 if (hotkeyBinder.IsHotkeyAlreadyBound(hotkey)) hotkeyBinder.Unbind(hotkey);
             }
+            pttHook.Stop(); // otherwise the hook eats the key while it is being set
+            holdToTalkCheckBox.Checked = holdToTalk;
 
             // mute
             if (muteHotkey != null)
@@ -370,6 +432,8 @@ namespace MicMute
                 e.Cancel = true;
 
                 hotkey = hotkeyTextBox.Hotkey;
+                holdToTalk = holdToTalkCheckBox.Checked;
+                registryKey.SetValue(registryHoldToTalk, holdToTalk ? 1 : 0, RegistryValueKind.DWord);
 
                 if (hotkey == null)
                 {
@@ -377,12 +441,9 @@ namespace MicMute
                 }
                 else
                 {
-                    if (!hotkeyBinder.IsHotkeyAlreadyBound(hotkey))
-                    {
-                        registryKey.SetValue(registryKeyName, hotkey);
-                        if (!hotkeyBinder.IsHotkeyAlreadyBound(hotkey)) hotkeyBinder.Bind(hotkey).To(ToggleMicStatus);
-                    }
+                    registryKey.SetValue(registryKeyName, hotkey);
                 }
+                ApplyToggleHotkey();
 
                 muteHotkey = muteTextBox.Hotkey;
 
@@ -437,6 +498,7 @@ namespace MicMute
 
         private void ExitMenuItem_Click(object sender, EventArgs e)
         {
+            pttHook.Dispose();
             Application.Exit();
         }
 

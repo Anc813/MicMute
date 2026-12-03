@@ -89,5 +89,15 @@ namespace MicMute.Properties {
                 return ((System.Drawing.Icon)(obj));
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
+        /// </summary>
+        internal static System.Drawing.Icon ptt {
+            get {
+                object obj = ResourceManager.GetObject("ptt", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

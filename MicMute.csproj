@@ -109,6 +109,7 @@
     <Compile Include="MicSelectorForm.Designer.cs">
       <DependentUpon>MicSelectorForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="KeyboardHook.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="MainForm.resx">
@@ -145,6 +146,7 @@
     <None Include="Assets\on.ico" />
     <None Include="Assets\off.ico" />
     <None Include="Assets\error.ico" />
+    <None Include="Assets\ptt.ico" />
     <Content Include="favicon.ico" />
   </ItemGroup>
   <ItemGroup>
