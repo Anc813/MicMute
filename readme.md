@@ -2,6 +2,8 @@
 
 Mute default capture device (typically microphone) using tray icon click or custom shortcut.
 
+Requires .NET Framework 4.8 (included in Windows 10 1903+ and Windows 11).
+
 ![Image](img.png?raw=true "Image")
 
 ### Download binary
@@ -11,6 +13,15 @@ Mute default capture device (typically microphone) using tray icon click or cust
 [All versions](https://github.com/Anc813/MicMute/releases)
 
 ### Features
+
+**Push-to-talk (since 0.1.0)**
+
+Open "Hotkey" in the tray menu and check "Hold toggle hotkey for push-to-talk". Then the toggle hotkey works in two ways:
+
+*   **Tap** (shorter than 300 ms): toggle the mic, as before.
+*   **Hold**: the mic is on while you hold the key, and the tray icon is blue. When you release the key, the mic is muted.
+
+It works with media keys too, for example the Mail key. In this mode MicMute takes the key for itself, so the Mail key does not open a mail app.
 
 [How to add sound on mute / unmute](https://github.com/Anc813/MicMute/releases/tag/0.0.5)
 
@@ -27,7 +38,7 @@ Mute default capture device (typically microphone) using tray icon click or cust
 
 Shortcut library https://github.com/AlexArchive/Shortcut
 
-AudioSwitcher library https://github.com/xenolightning/AudioSwitcher
+NAudio library https://github.com/naudio/NAudio
 
 Costura.Fody https://github.com/Fody/Costura
 
